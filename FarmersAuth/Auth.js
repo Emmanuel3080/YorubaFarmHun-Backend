@@ -1,5 +1,3 @@
-
-
 const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
 const FarmerModel = require("../Model/FarmerModel")
@@ -97,8 +95,7 @@ const FarmerLogin = async (req, res, next) => {
         }
         const farmerInfo = {
             id: farmer._id,
-            firstName: farmer.firstName,
-            lastName: farmer.lastName,
+            fullName: farmer.fullName,
             phoneNumber: farmer.phoneNumber,
             farmName: farmer.farmName,
             farmSizeInHectares: farmer.farmSizeInHectares,
@@ -124,8 +121,6 @@ const FarmerLogin = async (req, res, next) => {
         next(error);
     }
 };
-
-
 const VerifyFarmerJwt = async (req, res, next) => {
 
     let token;
@@ -133,35 +128,45 @@ const VerifyFarmerJwt = async (req, res, next) => {
         if (req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
             token = req.headers.authorization.split(" ")[1]
         }
-
-
         if (!token) {
             return res.status(400).json({
                 message: "Unauthorized, Token not Provided",
                 status: "error"
             })
         }
-
-
         const { farmerId } = await jwt.verify(token, process.env.jwtSecretKey)
 
-
         const farmer = await FarmerModel.findById(farmerId)
-
 
         return res.status(200).json({
             message: "Token is valid",
             status: "success",
             farmer
         })
-    } catch (error) {
+    } 
+    catch (error) {
         console.log(error);
         next(error)
-
     }
 }
+
 module.exports = {
     RegisterFarmer,
     FarmerLogin,
     VerifyFarmerJwt
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
