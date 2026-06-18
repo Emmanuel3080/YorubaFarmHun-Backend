@@ -104,7 +104,7 @@ const getAllCrops = async (req, res, next) => {
 const getCropById = async (req, res, next) => {
     const { cropId } = req.params;
     try {
-        const crop = await CropModel.findById(cropId);
+        const crop = await CropModel.findById(cropId).populate("addedBy", "fullName phoneNumber farmName status ");
 
         if (!crop) {
             return res.status(404).json({

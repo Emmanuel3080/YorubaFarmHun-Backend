@@ -146,7 +146,7 @@ const VerifyFarmerJwt = async (req, res, next) => {
     } 
     catch (error) {
         console.log(error);
-        next(error)
+        next(error)     
     }
 }
 
@@ -154,19 +154,9 @@ module.exports = {
     RegisterFarmer,
     FarmerLogin,
     VerifyFarmerJwt
-}
+}    
 
 
 
 
-
-
-
-
-
-
-
-
-
-    
 

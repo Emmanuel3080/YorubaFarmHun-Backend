@@ -1,14 +1,14 @@
 
 
 const express = require("express")
-const { getAllCrops } = require("../FarmerController/Crop/Crop")
+const { getAllCrops, getCropById } = require("../FarmerController/Crop/Crop")
 
 
 const userRoute = express.Router()
 
 
 userRoute.get("/crops/all", getAllCrops)
-
+userRoute.get("/crop/:cropId", getCropById)
 
 
 
