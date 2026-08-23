@@ -2,7 +2,7 @@
 const express = require("express")
 const { RegisterFarmer, FarmerLogin, VerifyFarmerJwt } = require("../FarmersAuth/Auth")
 const { isFarmerLoggednIn } = require("../AuthMiddleware/isFarmerLoggedIn")
-const { postCrop, getAllCrops, deleteAllCrops } = require("../FarmerController/Crop/Crop")    
+const { postCrop, getAllCrops, deleteAllCrops, getFarmerCrops } = require("../FarmerController/Crop/Crop")
 const uploadCropImage = require("../ImagesMiddleware/UploadCropImage")
 
 const FarmerRoutes = express.Router()
@@ -12,7 +12,7 @@ FarmerRoutes.post("/auth/verify/jwt", VerifyFarmerJwt)
 
 
 
-   
+
 
 
 // Cropmodel
@@ -34,6 +34,7 @@ FarmerRoutes.get("/crops/all",
     isFarmerLoggednIn,
     getAllCrops)
 FarmerRoutes.delete("/crops/delete/all", isFarmerLoggednIn, deleteAllCrops)
+FarmerRoutes.get("/crops_added", isFarmerLoggednIn, getFarmerCrops)
 
 module.exports = FarmerRoutes
 

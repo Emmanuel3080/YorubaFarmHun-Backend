@@ -153,9 +153,7 @@ const deleteCrop = async (req, res, next) => {
         const crop = await CropModel.findById(req.params.id);
         if (!crop) return res.status(404).json({ message: "Crop not found" });
 
-        // Optional: Extract Public ID from Cloudinary URL to delete the image from cloud
-        // const publicId = crop.imageURL.split('/').pop().split('.')[0];
-        // await cloudinary.uploader.destroy(`Crop Image/${publicId}`);
+
 
         await CropModel.findByIdAndDelete(req.params.id);
         res.status(200).json({ message: "Crop deleted successfully" });
@@ -184,10 +182,46 @@ const deleteAllCrops = async (req, res, next) => {
 
 
 
+const getFarmerCrops = async (req, res, next) => {
+    try {
+        const farmerId = req.farmer?._id;
 
+        if (!farmerId) {
+            return res.status(400).json({
+                message: "Farmer ID is missing from request",
+                success: false
+            });
+        }
+
+        const crops = await CropModel.find({ addedBy: farmerId });
+
+        if (!crops || crops.length === 0) {
+            return res.status(404).json({
+                message: "No crops have been added yet.",
+                success: false
+            });
+        }
+
+        return res.status(200).json({
+            message: "Crops retrieved successfully",
+            No_of_Crops_Added: crops.length,
+            success: true,
+            data: crops
+        });
+
+    } catch (error) {
+        console.error("Error retrieving farmer crops:", error);
+        return res.status(500).json({
+            message: "Internal server error",
+            success: false,
+            error: error.message
+        });
+    }
+};
 module.exports = {
     postCrop,
     getAllCrops,
     getCropById,
-    deleteAllCrops
+    deleteAllCrops,
+    getFarmerCrops
 }
